@@ -44,8 +44,20 @@ def test_only_selected_projects_are_rendered(site):
 
 def test_profile_text_rendered_in_each_language(site):
     out, _ = site
-    assert "Desenvolvedor Python" in (out / "index.html").read_text()
-    assert "Python Developer" in (out / "en/index.html").read_text()
+    assert "Desenvolvedor Fullstack" in (out / "index.html").read_text()
+    assert "Full-Stack Developer" in (out / "en/index.html").read_text()
+
+
+def test_hero_pipeline_is_react_fastapi_sql(site):
+    html = (site[0] / "index.html").read_text()
+    for node in ("React", "FastAPI", "SQL"):
+        assert f">{node}</text>" in html
+    assert ">RPA</text>" not in html and ">LLM</text>" not in html
+
+
+def test_contact_buttons_are_all_outlined(site):
+    html = (site[0] / "index.html").read_text()
+    assert "ghost" not in html and html.count('class="btn"') == 3
 
 
 def test_no_leftover_template_values(site):

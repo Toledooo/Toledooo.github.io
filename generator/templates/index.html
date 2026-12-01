@@ -132,9 +132,9 @@
     <p>{{ t.contact.intro }}</p>
     <p class="actions">
       {% if contact_url %}<a class="btn" href="{{ contact_url }}">{{ t.contact.ticket }}</a>{% endif %}
-      <a class="btn{{ ' ghost' if contact_url }}" href="mailto:{{ p.links.email }}">{{ t.contact.email }}: {{ p.links.email }}</a>
-      <a class="btn ghost" href="{{ p.links.linkedin }}">LinkedIn</a>
-      <a class="btn ghost" href="{{ p.links.github }}">GitHub</a>
+      <a class="btn" href="mailto:{{ p.links.email }}">{{ t.contact.email }}: {{ p.links.email }}</a>
+      <a class="btn" href="{{ p.links.linkedin }}">LinkedIn</a>
+      <a class="btn" href="{{ p.links.github }}">GitHub</a>
     </p>
   </section>
 </main>

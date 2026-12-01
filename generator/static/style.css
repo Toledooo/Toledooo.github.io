@@ -55,15 +55,20 @@ p { margin: 0 0 12px; }
 
 /* Pipeline do Hero */
 svg.pipeline { width: 100%; max-width: 640px; height: auto; margin-top: 12px; overflow: visible; }
-.pipe-node { transform-box: fill-box; transform-origin: center; transition: transform 0.2s ease; cursor: default; }
+.pipe-node { transform-box: view-box; transform-origin: var(--cx) var(--cy); transition: transform 0.2s ease; cursor: default; }
 .pipe-node:hover { transform: scale(1.1); }
 .pipe-fill { fill: var(--accent); stroke: var(--accent); stroke-width: 1.5; }
 .pipe-node text { fill: #07110a; font: 600 14px var(--mono); }
 /* O brilho cruza o nó inteiro (recortado pelo clipPath) e descansa fora dele entre as passadas. */
-.shine { animation: sweep 3.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.45s); }
+/* O slash cruza o diagrama em velocidade constante e rápida (1,1 s de um lado ao outro) e
+   descansa fora dele até a próxima passada. */
+.shine { animation: sweep 3.4s infinite; pointer-events: none; }
 .pipe-link { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 7; animation: flow 1s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -12; } }
-@keyframes sweep { 0% { transform: translateX(0); } 45%, 100% { transform: translateX(var(--dist)); } }
+@keyframes sweep {
+  0% { transform: translateX(0); animation-timing-function: linear; }
+  32%, 100% { transform: translateX(var(--dist)); }
+}
 
 /* Revelar ao rolar (só com JS; sem JS tudo já aparece) */
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }

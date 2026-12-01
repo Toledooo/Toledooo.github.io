@@ -50,28 +50,41 @@ def pipeline_svg(nodes: list[str], label: str) -> str:
     total = sum(widths) + gap * (len(nodes) - 1)
     y_mid = 4 + h / 2
     x = 0.0
-    # "Slash" de brilho: um paralelogramo claro que cruza o preenchimento inteiro do nó.
-    # O clipPath o recorta no formato do nó; a animação (CSS) o desloca da esquerda para a direita.
-    slash_w, skew = 22, 14
+    # Brilho metálico: dois "slashes" (um largo e um fino logo atrás) que cruzam o diagrama
+    # inteiro, não cada nó por conta própria. Todos os nós desenham os MESMOS polígonos, em
+    # coordenadas do diagrama, e a mesma animação CSS os desloca; cada nó só os recorta no
+    # próprio formato (clipPath). Assim o brilho passa de um card para o outro em sincronia.
+    y0, y1, skew = 4, 4 + h, 14
+    wide_w, thin_w, thin_gap = 26, 8, 22
+    wide_x = -(wide_w + skew)  # começa fora do diagrama, à esquerda
+    thin_x = wide_x - thin_gap - thin_w
+
+    def slash(x0: float, w: float) -> str:
+        return f"{x0 + skew:.1f},{y0} {x0 + skew + w:.1f},{y0} {x0 + w:.1f},{y1} {x0:.1f},{y1}"
+
+    dist = total - thin_x + 4  # o par inteiro termina fora do diagrama, à direita
+    slashes = (
+        f'<polygon class="shine wide" points="{slash(wide_x, wide_w)}" fill="url(#pipe-shine)" style="--dist:{dist:.1f}px"/>'
+        f'<polygon class="shine thin" points="{slash(thin_x, thin_w)}" fill="url(#pipe-edge)" style="--dist:{dist:.1f}px"/>'
+    )
     parts = [
         '<defs><linearGradient id="pipe-shine" x1="0" x2="1" y1="0" y2="0">'
         '<stop offset="0" stop-color="#fff" stop-opacity="0"/>'
-        '<stop offset="0.5" stop-color="#fff" stop-opacity="0.75"/>'
-        '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
+        '<stop offset="0.5" stop-color="#fff" stop-opacity="0.7"/>'
+        '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+        '<linearGradient id="pipe-edge" x1="0" x2="1" y1="0" y2="0">'
+        '<stop offset="0" stop-color="#fff" stop-opacity="0.2"/>'
+        '<stop offset="0.5" stop-color="#fff" stop-opacity="0.95"/>'
+        '<stop offset="1" stop-color="#fff" stop-opacity="0.2"/></linearGradient></defs>'
     ]
     for i, (node, w) in enumerate(zip(nodes, widths)):
-        y0, y1 = 4, 4 + h
-        sx = x - slash_w - skew  # começa fora do nó, à esquerda
-        slash = (
-            f"{sx + skew:.1f},{y0} {sx + skew + slash_w:.1f},{y0} "
-            f"{sx + slash_w:.1f},{y1} {sx:.1f},{y1}"
-        )
+        # --cx/--cy: centro fixo do nó, usado como origem do aumento no hover. Sem isso o
+        # centro seguia a caixa do grupo, que muda com o brilho passando, e o card "andava".
         parts.append(
-            f'<g class="pipe-node" style="--i:{i}">'
+            f'<g class="pipe-node" style="--cx:{x + w / 2:.1f}px;--cy:{y_mid:.1f}px">'
             f'<clipPath id="pipe-clip-{i}"><rect x="{x:.1f}" y="{y0}" width="{w:.1f}" height="{h}" rx="6"/></clipPath>'
             f'<rect class="pipe-fill" x="{x:.1f}" y="{y0}" width="{w:.1f}" height="{h}" rx="6"/>'
-            f'<g clip-path="url(#pipe-clip-{i})"><polygon class="shine" points="{slash}" '
-            f'fill="url(#pipe-shine)" style="--dist:{w + slash_w + skew * 2:.1f}px"/></g>'
+            f'<g clip-path="url(#pipe-clip-{i})">{slashes}</g>'
             f'<text x="{x + w / 2:.1f}" y="{y_mid + 5:.1f}" text-anchor="middle">{escape(node)}</text></g>'
         )
         if i < len(nodes) - 1:

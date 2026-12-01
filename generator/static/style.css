@@ -60,10 +60,9 @@ svg.pipeline { width: 100%; max-width: 640px; height: auto; margin-top: 12px; ov
 .pipe-fill { fill: var(--accent); stroke: var(--accent); stroke-width: 1.5; }
 .pipe-node text { fill: #07110a; font: 600 14px var(--mono); }
 /* O brilho cruza o nó inteiro (recortado pelo clipPath) e descansa fora dele entre as passadas. */
-/* Os dois slashes cruzam o diagrama em velocidade constante e rápida (1,1 s de um lado ao
-   outro) e descansam fora dele até a próxima passada. O fino sai um instante depois do largo. */
+/* O slash cruza o diagrama em velocidade constante e rápida (1,1 s de um lado ao outro) e
+   descansa fora dele até a próxima passada. */
 .shine { animation: sweep 3.4s infinite; pointer-events: none; }
-.shine.thin { animation-delay: 0.08s; }
 .pipe-link { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 7; animation: flow 1s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -12; } }
 @keyframes sweep {

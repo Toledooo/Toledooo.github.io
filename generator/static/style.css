@@ -60,15 +60,15 @@ svg.pipeline { width: 100%; max-width: 640px; height: auto; margin-top: 12px; ov
 .pipe-fill { fill: var(--accent); stroke: var(--accent); stroke-width: 1.5; }
 .pipe-node text { fill: #07110a; font: 600 14px var(--mono); }
 /* O brilho cruza o nó inteiro (recortado pelo clipPath) e descansa fora dele entre as passadas. */
-/* Os dois slashes aceleram até o fim do diagrama (efeito de lâmina/metal) e descansam fora
-   dele. O fino sai um instante depois do largo, então a distância entre eles cresce. */
+/* Os dois slashes cruzam o diagrama em velocidade constante e rápida (1,1 s de um lado ao
+   outro) e descansam fora dele até a próxima passada. O fino sai um instante depois do largo. */
 .shine { animation: sweep 3.4s infinite; pointer-events: none; }
 .shine.thin { animation-delay: 0.08s; }
 .pipe-link { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 7; animation: flow 1s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -12; } }
 @keyframes sweep {
-  0% { transform: translateX(0); animation-timing-function: cubic-bezier(0.6, 0, 1, 0.7); }
-  45%, 100% { transform: translateX(var(--dist)); }
+  0% { transform: translateX(0); animation-timing-function: linear; }
+  32%, 100% { transform: translateX(var(--dist)); }
 }
 
 /* Revelar ao rolar (só com JS; sem JS tudo já aparece) */

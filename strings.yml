@@ -8,12 +8,16 @@ nav:
   projects: { pt: projetos, en: projects }
   stack: { pt: stack, en: stack }
   about: { pt: sobre, en: about }
+  experience: { pt: experiência, en: experience }
+  education: { pt: formação, en: education }
   contact: { pt: contato, en: contact }
 
 section:
   projects: { pt: Projetos, en: Projects }
   stack: { pt: Stack e estatísticas, en: Stack and stats }
   about: { pt: Sobre, en: About }
+  experience: { pt: Experiência, en: Experience }
+  education: { pt: Formação, en: Education }
   contact: { pt: Contato, en: Contact }
 
 cmd:
@@ -21,6 +25,8 @@ cmd:
   projects: { pt: "ls projetos/", en: "ls projects/" }
   stack: { pt: "cat stack.md", en: "cat stack.md" }
   about: { pt: "cat sobre.md", en: "cat about.md" }
+  experience: { pt: "cat experiencia.md", en: "cat experience.md" }
+  education: { pt: "cat formacao.md", en: "cat education.md" }
   contact: { pt: "./contato", en: "./contact" }
 
 projects:
@@ -42,8 +48,6 @@ stack:
 about:
   focus: { pt: Foco atual, en: Current focus }
   seeking: { pt: O que busco, en: What I'm looking for }
-  experience: { pt: Experiência, en: Experience }
-  education: { pt: Formação, en: Education }
 
 contact:
   intro: { pt: "Para vagas, propostas ou projetos:", en: "For roles, proposals or projects:" }

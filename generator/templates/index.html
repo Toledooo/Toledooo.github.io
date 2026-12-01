@@ -32,6 +32,8 @@
     <a href="#projects">{{ t.nav.projects }}</a>
     <a href="#stack">{{ t.nav.stack }}</a>
     <a href="#about">{{ t.nav.about }}</a>
+    <a href="#experience">{{ t.nav.experience }}</a>
+    <a href="#education">{{ t.nav.education }}</a>
     <a href="#contact">{{ t.nav.contact }}</a>
     <a class="lang" href="{{ alt_url }}" hreflang="{{ 'en' if lang == 'pt' else 'pt-BR' }}" lang="{{ 'en' if lang == 'pt' else 'pt-BR' }}" aria-label="{{ t.lang_switch }}">{{ t.lang_label }}</a>
   </nav>
@@ -44,7 +46,10 @@
     <h1 id="name" class="out" style="--k: 1">{{ p.name }}</h1>
     <p class="out role" style="--k: 2">{{ p.title }}</p>
     <p class="out dim" style="--k: 3">{{ p.tagline }}</p>
-    <div class="out" style="--k: 4">{{ pipeline }}</div>
+    {% if p.availability %}
+    <p class="out avail" style="--k: 4"><span class="dot" aria-hidden="true"></span>{{ p.availability }}</p>
+    {% endif %}
+    <div class="out" style="--k: 5">{{ pipeline }}</div>
   </section>
 
   <section id="projects" aria-labelledby="h-projects" class="reveal">
@@ -100,28 +105,32 @@
   <section id="about" aria-labelledby="h-about" class="reveal">
     <h2 id="h-about" aria-label="{{ t.section.about }}"><span class="prompt" aria-hidden="true">$</span> {{ t.cmd.about }}</h2>
     <p>{{ p.about.summary }}</p>
-    <h3 class="dim">{{ t.about.focus }}</h3>
-    <p>{{ p.about.focus }}</p>
-    <h3 class="dim">{{ t.about.seeking }}</h3>
-    <p>{{ p.about.seeking }}</p>
+    <div class="callouts">
+      <div class="callout"><h3>{{ t.about.focus }}</h3><p>{{ p.about.focus }}</p></div>
+      <div class="callout"><h3>{{ t.about.seeking }}</h3><p>{{ p.about.seeking }}</p></div>
+    </div>
+  </section>
 
-    <h3 class="dim">{{ t.about.experience }}</h3>
+  <section id="experience" aria-labelledby="h-experience" class="reveal">
+    <h2 id="h-experience" aria-label="{{ t.section.experience }}"><span class="prompt" aria-hidden="true">$</span> {{ t.cmd.experience }}</h2>
     <ol class="timeline">
       {% for e in p.experience %}
       <li>
-        <p class="when">{{ e.period }}</p>
         <p class="what"><strong>{{ e.role }}</strong>{% if e.company %} · {{ e.company }}{% endif %}</p>
+        <p class="when">{{ e.period }}</p>
         <ul>{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
       </li>
       {% endfor %}
     </ol>
+  </section>
 
-    <h3 class="dim">{{ t.about.education }}</h3>
+  <section id="education" aria-labelledby="h-education" class="reveal">
+    <h2 id="h-education" aria-label="{{ t.section.education }}"><span class="prompt" aria-hidden="true">$</span> {{ t.cmd.education }}</h2>
     <ol class="timeline">
       {% for e in p.education %}
       <li>
-        <p class="when">{{ e.period }}</p>
         <p class="what"><strong>{{ e.title }}</strong> · {{ e.school }}</p>
+        <p class="when">{{ e.period }}</p>
       </li>
       {% endfor %}
     </ol>

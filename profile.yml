@@ -10,11 +10,16 @@ tagline:
   pt: APIs RESTful com Python e FastAPI, interfaces em React e bancos de dados SQL.
   en: RESTful APIs with Python and FastAPI, React interfaces and SQL databases.
 
+# Linha de disponibilidade no Hero (apague o campo para esconder a linha).
+availability:
+  pt: Aberto a vagas CLT/PJ e freelas · remoto ou híbrido em Vacaria - RS e região
+  en: Open to full-time (CLT/PJ) roles and freelance work · remote or hybrid in Vacaria - RS, Brazil
+
 # Quantos projetos aparecem no máximo (os marcados com featured vêm primeiro).
 max_projects: 6
 
 # Etapas do diagrama animado do Hero.
-pipeline: [React, FastAPI, SQL]
+pipeline: [React, FastAPI, PostgreSQL]
 
 links:
   github: https://github.com/Toledooo

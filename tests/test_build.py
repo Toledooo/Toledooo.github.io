@@ -48,9 +48,9 @@ def test_profile_text_rendered_in_each_language(site):
     assert "Full-Stack Developer" in (out / "en/index.html").read_text()
 
 
-def test_hero_pipeline_is_react_fastapi_sql(site):
+def test_hero_pipeline_is_react_fastapi_postgresql(site):
     html = (site[0] / "index.html").read_text()
-    for node in ("React", "FastAPI", "SQL"):
+    for node in ("React", "FastAPI", "PostgreSQL"):
         assert f">{node}</text>" in html
     assert ">RPA</text>" not in html and ">LLM</text>" not in html
 
@@ -112,3 +112,17 @@ def test_api_failure_propagates_so_the_build_fails(tmp_path):
     s = replace(Settings.from_env(), out_dir=tmp_path / "d")
     with pytest.raises(GitHubError):
         build(s, Broken(FIXTURE))
+
+
+def test_experience_and_education_are_own_sections_with_nav_links(site):
+    for page in ("index.html", "en/index.html"):
+        html = (site[0] / page).read_text()
+        for sec in ("experience", "education"):
+            assert f'id="{sec}"' in html and f'href="#{sec}"' in html
+        assert 'class="callout"' in html and html.count('class="callout"') == 2
+
+
+def test_timeline_shows_title_before_date(site):
+    html = (site[0] / "index.html").read_text()
+    exp = html[html.index('id="experience"'):html.index('id="education"')]
+    assert exp.index("Desenvolvedor de Sistemas") < exp.index("Out 2025")

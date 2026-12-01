@@ -4,17 +4,17 @@
 name: Gabriel Toledo de Oliveira
 handle: Toledooo
 title:
-  pt: Desenvolvedor Python | Engenheiro de Software
-  en: Python Developer | Software Engineer
+  pt: Desenvolvedor Fullstack
+  en: Full-Stack Developer
 tagline:
-  pt: Back-end, APIs RESTful, automação de processos (RPA) e integração com LLMs.
-  en: Back-end, RESTful APIs, process automation (RPA) and LLM integration.
+  pt: APIs RESTful com Python e FastAPI, interfaces em React e bancos de dados SQL.
+  en: RESTful APIs with Python and FastAPI, React interfaces and SQL databases.
 
 # Quantos projetos aparecem no máximo (os marcados com featured vêm primeiro).
 max_projects: 6
 
 # Etapas do diagrama animado do Hero.
-pipeline: [FastAPI, RPA, LLM, SQL]
+pipeline: [React, FastAPI, SQL]
 
 links:
   github: https://github.com/Toledooo
@@ -26,29 +26,29 @@ about:
     pt: >-
       Minha base une infraestrutura e suporte avançado (N2/N3) ao desenvolvimento
       de software. Isso me dá capacidade analítica para diagnosticar falhas na raiz
-      e projetar APIs e automações resilientes, focadas em eliminar gargalos
+      e projetar APIs e sistemas resilientes, focados em eliminar gargalos
       operacionais.
     en: >-
       My background combines infrastructure and advanced support (L2/L3) with
       software development. It gives me the analytical skills to diagnose failures
-      at the root and to design resilient APIs and automations aimed at removing
+      at the root and to design resilient APIs and systems aimed at removing
       real operational bottlenecks.
   focus:
-    pt: Desenvolvimento back-end, arquitetura de APIs RESTful, automação de processos (RPA) e integração com inteligência artificial (LLMs).
-    en: Back-end development, RESTful API architecture, process automation (RPA) and integration with AI (LLMs).
+    pt: Desenvolvimento fullstack, com arquitetura de APIs RESTful em Python e FastAPI, interfaces em React e modelagem de dados em SQL.
+    en: Full-stack development, with RESTful API architecture in Python and FastAPI, React interfaces and SQL data modeling.
   seeking:
     pt: >-
-      Vagas efetivas (CLT/PJ) ou projetos freelance como Desenvolvedor Python /
-      Back-end (Júnior ou Pleno). Atuação remota, ou presencial/híbrida em
-      Vacaria - RS e região.
+      Vagas efetivas (CLT/PJ) ou projetos freelance como Desenvolvedor Fullstack
+      (Júnior ou Pleno). Atuação remota, ou presencial/híbrida em Vacaria - RS e
+      região.
     en: >-
-      Full-time roles (CLT/PJ contract) or freelance projects as a Python /
-      Back-end Developer (Junior or Mid-level). Remote, or on-site/hybrid in
-      Vacaria - RS, Brazil, and the surrounding region.
+      Full-time roles (CLT/PJ contract) or freelance projects as a Full-Stack
+      Developer (Junior or Mid-level). Remote, or on-site/hybrid in Vacaria - RS,
+      Brazil, and the surrounding region.
 
 stack:
-  main: [Python, FastAPI, "SQL (Oracle/PostgreSQL)"]
-  other: [n8n, Selenium, Pandas, Docker, Git, Django, SQLAlchemy, SQLModel, MySQL, MariaDB, Java]
+  main: [Python, FastAPI, React, "SQL (Oracle/PostgreSQL)"]
+  other: [JavaScript, Docker, Git, Django, SQLAlchemy, SQLModel, MySQL, MariaDB, Pandas, Selenium, n8n, Java]
 
 experience:
   - role:
@@ -71,10 +71,10 @@ experience:
       pt: Mai 2024 – Out 2025
       en: May 2024 – Oct 2025
     bullets:
-      - pt: Fluxos de RPA para automação de rotinas internas, reduzindo intervenções manuais em sistemas corporativos.
-        en: RPA flows to automate internal routines, reducing manual intervention in corporate systems.
       - pt: Manutenção e elaboração de queries complexas em banco de dados Oracle.
         en: Maintenance and authoring of complex queries on Oracle databases.
+      - pt: Fluxos de RPA para automação de rotinas internas, reduzindo intervenções manuais em sistemas corporativos.
+        en: RPA flows to automate internal routines, reducing manual intervention in corporate systems.
       - pt: Troubleshooting e suporte técnico avançado (N2/N3).
         en: Troubleshooting and advanced technical support (L2/L3).
   - role:
